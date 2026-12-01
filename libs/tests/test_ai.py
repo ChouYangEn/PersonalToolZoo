@@ -135,14 +135,25 @@ def fake_claude_subscription(answer="整理好的文字", error=None):
     class ClaudeAuthError(ClaudeError):
         pass
 
+    class ClaudeUsageLimitError(ClaudeError):           # 0.3.1 起
+        def __init__(self, message, resets=""):
+            super().__init__(message)
+            self.resets = resets
+
+    class ClaudeTimeoutError(ClaudeError):              # 0.5.0 起
+        pass
+
     class ClaudeNotFoundError(FileNotFoundError):
         pass
 
     mod.ClaudeError, mod.ClaudeAuthError, mod.ClaudeNotFoundError = ClaudeError, ClaudeAuthError, ClaudeNotFoundError
+    mod.ClaudeUsageLimitError, mod.ClaudeTimeoutError = ClaudeUsageLimitError, ClaudeTimeoutError
     mod.calls = []
 
     def ask(prompt, **kwargs):
         mod.calls.append((prompt, kwargs))
+        if error == "ClaudeUsageLimitError":
+            raise ClaudeUsageLimitError("boom", resets="7pm (UTC)")
         if error:
             raise getattr(mod, error)("boom")
         return types.SimpleNamespace(text=answer, cost_usd=0.001)
@@ -201,6 +212,49 @@ class ClaudeSubscriptionTest(unittest.TestCase):
             with self.assertRaises(LLMError) as ctx:
                 LLM("claude-sub").complete("s", "u")
         self.assertIn("claude-subscription", str(ctx.exception))
+
+    def test_specific_errors_win_over_the_generic_one(self):
+        """額度用完、逾時是 ClaudeError 的子類別：要認類別，不能落到一般 ClaudeError 的說明。"""
+        from toolzoo.ai import LLM, LLMError
+
+        self.use(fake_claude_subscription(error="ClaudeUsageLimitError"))
+        with self.assertRaises(LLMError) as ctx:
+            LLM("claude-sub", "haiku").complete("s", "u")
+        text = str(ctx.exception)
+        self.assertIn("額度用完", text)
+        self.assertIn("7pm (UTC)", text)                              # 帶上 Claude 說的重置時間
+        self.assertNotIn("可能是", text)
+
+        self.use(fake_claude_subscription(error="ClaudeTimeoutError"))   # 訊息裡沒有「逾時」也認得
+        with self.assertRaises(LLMError) as ctx:
+            LLM("claude-sub", "haiku").complete("s", "u")
+        self.assertIn("逾時", str(ctx.exception))
+
+    def test_installed_package_matches_what_we_rely_on(self):
+        """真的裝在這個 venv 的 claude_subscription（沒裝就跳過）：類別名稱與繼承關係、ask() 的參數。
+        只檢查介面，不呼叫 claude、不花錢。"""
+        import importlib
+        import inspect
+
+        try:
+            real = importlib.import_module("claude_subscription")
+        except ImportError:
+            self.skipTest("這個 Python 沒有裝 claude-subscription")
+        if not hasattr(real, "ClaudeTimeoutError"):
+            self.skipTest(f"裝的是舊版 claude-subscription {getattr(real, '__version__', '?')}")
+        self.assertTrue(issubclass(real.ClaudeUsageLimitError, real.ClaudeError))
+        self.assertTrue(issubclass(real.ClaudeTimeoutError, real.ClaudeError))
+        self.assertTrue(issubclass(real.ClaudeAuthError, real.ClaudeError))
+        self.assertTrue(issubclass(real.ClaudeNotFoundError, FileNotFoundError))
+        self.assertFalse(issubclass(real.ClaudeNotFoundError, real.ClaudeError))
+        params = inspect.signature(real.ask).parameters
+        for name in ("model", "system", "timeout"):
+            self.assertIn(name, params)
+        explain = errors._explain_claude_code
+        self.assertIn("7pm", explain(real.ClaudeUsageLimitError("x", resets="7pm")))
+        self.assertIn("逾時", explain(real.ClaudeTimeoutError("x")))
+        self.assertIn("登入", explain(real.ClaudeAuthError("x")))
+        self.assertIn("install.ps1", explain(real.ClaudeNotFoundError("x")))
 
 
 class ErrorTextTest(unittest.TestCase):

@@ -29,10 +29,16 @@
 
    | 用到 | 需要 |
    |---|---|
-   | `toolzoo.ai` 的 Claude 訂閱 | `claude-subscription @ git+https://github.com/ChouYangEn0401/ClaudeLogin.git@v0.2.1`（**至少 v0.2.1**：v0.2.0 在視窗程式裡每次呼叫都會閃一個黑窗） |
+   | `toolzoo.ai` 的 Claude 訂閱 | `claude-subscription @ git+https://github.com/ChouYangEn0401/ClaudeLogin.git@v0.5.1`（目前釘的版本；**至少 v0.2.1**：v0.2.0 在視窗程式裡每次呼叫都會閃一個黑窗。額度用完、逾時要 0.3.1／0.5.0 以上才有自己的錯誤類別，`errors.py` 才講得出是哪一種） |
    | `toolzoo.ai` 的 OpenAI / Gemini | `openai>=2.0,<3` |
    | `toolzoo.ai` 的 Claude API | `anthropic>=1.11,<2` |
    | `toolzoo.webapp` | `fastapi`、`uvicorn` |
+
+   **改了 `claude-subscription` 的 tag，已經建好的 venv 不會自己更新**：`scripts/check_deps.py` 只比對版本範圍，
+   不看網址裡的 tag，所以 build／run 會把舊版當成「符合」。改 tag 之後在每個用到它的工具跑一次
+   `scripts\setup-venv.ps1 <工具>`（**不要加 `-Force`**：它會重跑 `pip install -r`，pip 看到 tag 不同就換版；
+   `-Force` 會整個砍掉重建，Video Notes 要重下約 2 GB 的 CUDA 套件），
+   再用 `tools\<工具>\.venv\Scripts\python.exe -c "import claude_subscription as c; print(c.__version__)"` 確認。
 
 ## toolzoo.ai
 

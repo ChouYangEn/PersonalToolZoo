@@ -1,7 +1,9 @@
 """Claude 訂閱：透過電腦上官方的 Claude Code（`claude -p`），用使用者自己的 Claude 訂閱呼叫 Claude。
 
-不需要 API 金鑰。背後是使用者自己寫的 claude-subscription 套件（ClaudeLogin，v0.2.1 以上：
-v0.2.0 在沒有主控台的視窗程式裡，每呼叫一次會閃一個 claude 黑窗）。
+不需要 API 金鑰。背後是使用者自己寫的 claude-subscription 套件（ClaudeLogin；工具釘在 v0.5.1，
+最低 v0.2.1：v0.2.0 在沒有主控台的視窗程式裡，每呼叫一次會閃一個 claude 黑窗）。
+錯誤翻譯在 errors.py；額度用完（ClaudeUsageLimitError）、逾時（ClaudeTimeoutError）要 0.3.1／0.5.0 以上才分得出來，
+舊版一律是一般的 ClaudeError。
 
 跟其他服務不一樣的地方：
 - 沒有串流，一次回整段文字（LLM.stream() 對這個服務只 yield 一次）。

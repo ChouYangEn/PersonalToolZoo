@@ -40,17 +40,27 @@ CLAUDE_CODE_INSTALL = ("PowerShell 執行 irm https://claude.ai/install.ps1 | ie
 
 
 def _explain_claude_code(exc: Exception) -> str:
-    """Claude 訂閱（claude-subscription 套件）的錯誤；只看類別名稱，不 import 套件。"""
-    kind = type(exc).__name__
+    """Claude 訂閱（claude-subscription 套件）的錯誤；只看類別名稱，不 import 套件。
+
+    看整條繼承鏈的名稱（不只自己的），子類別也認得。先判斷特定的錯誤，最後才是一般的 ClaudeError：
+    0.3.1 起額度用完是 ClaudeUsageLimitError（``.resets`` 是 Claude 說的重置時間原文），
+    0.5.0 起逾時是 ClaudeTimeoutError，兩者都是 ClaudeError 的子類別；
+    ClaudeNotFoundError 是 FileNotFoundError，不屬於 ClaudeError。
+    """
+    kinds = {cls.__name__ for cls in type(exc).__mro__}
     if isinstance(exc, ImportError):
         return ("這個工具的環境沒有裝 claude-subscription 套件，無法使用 Claude 訂閱。"
                 "請重建環境（scripts\\setup-venv.ps1 <工具> -Force），或改用其他 AI 服務。")
-    if kind == "ClaudeNotFoundError":
+    if "ClaudeNotFoundError" in kinds:
         return f"找不到 Claude Code。請先安裝（{CLAUDE_CODE_INSTALL}），再執行一次 claude 用你的帳號登入。"
-    if kind == "ClaudeAuthError":
+    if "ClaudeAuthError" in kinds:
         return "Claude Code 還沒登入，或登入已過期：開一個終端機執行 claude，用瀏覽器登入你的 Claude 帳號後再試。"
+    if "ClaudeUsageLimitError" in kinds:
+        resets = str(getattr(exc, "resets", "") or "").strip()
+        when = f"（Claude 說會在 {resets} 重置）" if resets else ""
+        return f"Claude 訂閱的使用額度用完了{when}：等額度重置後再試，或在設定裡改用其他 AI 服務。"
     detail = str(exc).strip()
-    if "逾時" in detail:
+    if "ClaudeTimeoutError" in kinds or "逾時" in detail:
         return f"Claude 訂閱回應逾時：{detail}（內容很長時要等比較久，可以換 haiku 或稍後再試）"
     return f"Claude 訂閱呼叫失敗（可能是訂閱額度用完或暫時連不上）：{detail[-600:]}"
 

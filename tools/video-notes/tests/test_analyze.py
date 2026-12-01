@@ -216,6 +216,28 @@ class ErrorConversionTest(unittest.TestCase):
             self.assertEqual(cm.exception.code, code, str(exc))
             self.assertTrue(cm.exception.remedy.action or code == "internal_bug", str(exc))
 
+    def test_claude_subscription_errors_are_classified(self):
+        """libs 的 errors.py 對 claude-subscription 0.3.1+／0.5.0+ 特定錯誤寫的中文，這裡分得出來。
+        用同名的假類別（errors.py 只看類別名稱），不需要裝套件。"""
+        from toolzoo.ai import errors
+
+        class ClaudeError(RuntimeError):
+            pass
+
+        class ClaudeUsageLimitError(ClaudeError):
+            resets = "7pm (UTC)"
+
+        class ClaudeTimeoutError(ClaudeError):
+            pass
+
+        cases = [
+            (ClaudeUsageLimitError("x"), "resource_exhausted"),
+            (ClaudeTimeoutError("x"), "network_unreachable"),
+        ]
+        for exc, code in cases:
+            text = errors.explain(exc, "claude-sub", "haiku")
+            self.assertEqual(convert_llm_error(LLMError(text), "claude-sub").code, code, text)
+
     def test_rate_limited_is_retryable_but_quota_is_not(self):
         self.assertTrue(convert_llm_error(LLMError("請求太頻繁")).retryable)
         self.assertFalse(convert_llm_error(LLMError("額度用完了")).retryable)
