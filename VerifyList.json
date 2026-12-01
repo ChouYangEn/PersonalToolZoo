@@ -1,0 +1,96 @@
+{
+  "schema": "verifylist/1",
+  "items": [
+    {
+      "id": "libs-tests-better-prompt-venv",
+      "what": "libs 的單元測試在 Better Prompt 的 venv 全過（含對照真的 claude-subscription 介面的測試；不呼叫 claude）",
+      "run": ["tools/better-prompt/.venv/Scripts/python.exe", "-m", "unittest", "discover", "-s", "libs/tests"],
+      "cwd": ".",
+      "env": {"PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"},
+      "expect": "exit 0",
+      "needs": ["windows"],
+      "since": "2026-12-01",
+      "status": "pass",
+      "last_run": "2026-12-01",
+      "last_result": "27 tests OK（chore/deps-update 的 worktree venv，claude-subscription 0.5.1）"
+    },
+    {
+      "id": "video-notes-tests",
+      "what": "Video Notes 的離線測試全過（假的 LLM／STT／來源，不打 API、不開網路埠）",
+      "run": ["tools/video-notes/.venv/Scripts/python.exe", "-m", "unittest", "discover", "-s", "tools/video-notes/tests"],
+      "cwd": ".",
+      "env": {"PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8", "TOOLZOO_NO_BROWSER": "1"},
+      "expect": "exit 0",
+      "needs": ["windows"],
+      "since": "2026-12-01",
+      "status": "pass",
+      "last_run": "2026-12-01",
+      "last_result": "315 tests OK（chore/deps-update 的 worktree venv，claude-subscription 0.5.1，沒裝 CUDA 套件）"
+    },
+    {
+      "id": "better-prompt-import-check",
+      "what": "Better Prompt 從原始碼 import 得起來（不開視窗）",
+      "run": ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/run.ps1", "better-prompt", "--check"],
+      "cwd": ".",
+      "env": {},
+      "expect": "exit 0，輸出有 import OK",
+      "needs": ["windows"],
+      "since": "2026-12-01",
+      "status": "pass",
+      "last_run": "2026-12-01",
+      "last_result": "import OK（worktree venv）"
+    },
+    {
+      "id": "better-prompt-venv-has-claude-sub-0.5.1",
+      "what": "合併後 Better Prompt 的 venv 真的換成 claude-subscription 0.5.1（check_deps 不看網址的 tag，要手動更新 venv）",
+      "run": ["tools/better-prompt/.venv/Scripts/python.exe", "-c", "import claude_subscription as c; assert c.__version__ == '0.5.1', c.__version__"],
+      "cwd": ".",
+      "env": {},
+      "expect": "exit 0",
+      "needs": ["windows"],
+      "since": "2026-12-01",
+      "status": "pending",
+      "last_run": null,
+      "last_result": null
+    },
+    {
+      "id": "video-notes-venv-has-claude-sub-0.5.1",
+      "what": "合併後 Video Notes 的 venv 真的換成 claude-subscription 0.5.1",
+      "run": ["tools/video-notes/.venv/Scripts/python.exe", "-c", "import claude_subscription as c; assert c.__version__ == '0.5.1', c.__version__"],
+      "cwd": ".",
+      "env": {},
+      "expect": "exit 0",
+      "needs": ["windows"],
+      "since": "2026-12-01",
+      "status": "pending",
+      "last_run": null,
+      "last_result": null
+    },
+    {
+      "id": "build-better-prompt",
+      "what": "改了 libs 與依賴之後 Better Prompt 重新打包（-NoSmoke 不開視窗；要冒煙測試就拿掉，會在桌面跳視窗）",
+      "run": ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/build.ps1", "better-prompt", "-NoSmoke"],
+      "cwd": ".",
+      "env": {},
+      "expect": "exit 0，結果表是 OK",
+      "needs": ["windows", "heavy"],
+      "since": "2026-12-01",
+      "status": "pending",
+      "last_run": null,
+      "last_result": null
+    },
+    {
+      "id": "build-video-notes",
+      "what": "Video Notes 重新打包（-NoSmoke：不開瀏覽器、不開埠）",
+      "run": ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/build.ps1", "video-notes", "-NoSmoke"],
+      "cwd": ".",
+      "env": {"TOOLZOO_NO_BROWSER": "1"},
+      "expect": "exit 0，結果表是 OK",
+      "needs": ["windows", "heavy"],
+      "since": "2026-12-01",
+      "status": "pending",
+      "last_run": null,
+      "last_result": null
+    }
+  ]
+}
