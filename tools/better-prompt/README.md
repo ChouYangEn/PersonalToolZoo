@@ -119,7 +119,7 @@ libs/toolzoo/ai/                # 共用：LLM 呼叫層、金鑰、模式庫（
 | 入口 | `GUI__BetterPrompt.py` |
 | 版本號 | `version.py` 的 `__version__` → exe 檔名 `GUI__BetterPrompt(vX.Y.Z).exe`、視窗標題 `Better Prompt ✦ AI Text Transformer vX.Y.Z` |
 | 環境 | 有第三方套件 → `tools\better-prompt\.venv` |
-| 依賴 | `customtkinter<6`、`claude-subscription`（Claude 訂閱，釘在 GitHub tag `v0.2.1`，安裝要有 git）、`openai<3`（OpenAI 與 Gemini）、`anthropic<2`（Claude API；1.11 起 `fallbacks` 是正式參數） |
+| 依賴 | `customtkinter<6`、`claude-subscription`（Claude 訂閱，釘在 GitHub tag `v0.5.1`，安裝要有 git）、`openai<3`（OpenAI 與 Gemini）、`anthropic<2`（Claude API；1.11 起 `fallbacks` 是正式參數） |
 | 預設服務 | Claude 訂閱（`claude-sub`，模型 `sonnet`）——要先安裝並登入 Claude Code，**會用掉訂閱額度**；存過設定的人照原本的選擇 |
 | 共用程式 | `libs/toolzoo/ai`（LLM 呼叫層、金鑰、模式庫）——tool.json 的 `pathex` 指向 `../../libs`，進入點開頭也把它加進 `sys.path` |
 | 資料與金鑰 | 設定在工具旁邊的 `data\`（原始碼：`tools\better-prompt\data\`；exe：exe 旁的 `data\`）；金鑰在專案的 `.env`（見 repo 根目錄 `.env.example`） |
