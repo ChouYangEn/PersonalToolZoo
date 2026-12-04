@@ -3,7 +3,7 @@
 # infinity-treeview 是作者自己的套件，沒有發布到 PyPI，直接指向 GitHub 來源並
 # 釘在 release tag 上，確保換機器也裝得起來（原本 README 寫的是本機 wheel 路徑，
 # 那個路徑只在原作者機器上存在）。它本身會帶進 pandas>=2.0。
-infinity-treeview @ git+https://github.com/ChouYangEn0401/Python-Infinity-Treeview.git@release_0.2.0
+infinity-treeview @ git+https://github.com/ChouYangEn/Python-Infinity-Treeview.git@release_0.2.0
 #
 # pandas 釘在 2.x：程式碼依賴 pandas 2 的 astype(str)（空值 → 'nan' 字串）。
 # pandas 3 的 astype(str) 會保留 NaN，「合併濃縮」(aggregate_with_separator)

@@ -29,7 +29,7 @@
 
    | 用到 | 需要 |
    |---|---|
-   | `toolzoo.ai` 的 Claude 訂閱 | `claude-subscription @ git+https://github.com/ChouYangEn0401/ClaudeLogin.git@v0.5.1`（目前釘的版本；**至少 v0.2.1**：v0.2.0 在視窗程式裡每次呼叫都會閃一個黑窗。額度用完、逾時要 0.3.1／0.5.0 以上才有自己的錯誤類別，`errors.py` 才講得出是哪一種） |
+   | `toolzoo.ai` 的 Claude 訂閱 | `claude-subscription @ git+https://github.com/ChouYangEn/ClaudeLogin.git@v0.5.1`（目前釘的版本；**至少 v0.2.1**：v0.2.0 在視窗程式裡每次呼叫都會閃一個黑窗。額度用完、逾時要 0.3.1／0.5.0 以上才有自己的錯誤類別，`errors.py` 才講得出是哪一種） |
    | `toolzoo.ai` 的 OpenAI / Gemini | `openai>=2.0,<3` |
    | `toolzoo.ai` 的 Claude API | `anthropic>=1.11,<2` |
    | `toolzoo.webapp` | `fastapi`、`uvicorn` |

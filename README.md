@@ -6,7 +6,7 @@
 **交接文件**：整個 repo 現在的狀態（每個工具的用途、版本、開發線、資料放哪、驗證結果，AI 用金鑰還是 Claude 訂閱，
 舊專案去了哪裡）在 [docs/HANDOFF.html](docs/HANDOFF.html)
 （GitHub 只顯示 HTML 原始碼，要看排版請在本機用瀏覽器打開，或用
-[htmlpreview](https://htmlpreview.github.io/?https://github.com/ChouYangEn0401/PersonalToolZoo/blob/master/docs/HANDOFF.html)）；
+[htmlpreview](https://htmlpreview.github.io/?https://github.com/ChouYangEn/PersonalToolZoo/blob/master/docs/HANDOFF.html)）；
 還沒處理、要決定的事在 [docs/OPEN_ISSUES.md](docs/OPEN_ISSUES.md)。
 
 ## 工具一覽
