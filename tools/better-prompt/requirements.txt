@@ -3,6 +3,6 @@ customtkinter>=5.2.2,<6
 # Claude 訂閱（預設服務）：透過電腦上的 Claude Code 呼叫，不需要金鑰。釘在 tag v0.5.1
 # （額度用完、逾時各有自己的錯誤類別；不要降到 v0.2.1 以下：v0.2.0 在視窗程式裡每次呼叫會閃黑窗）。
 # 從 GitHub 安裝，需要 git。
-claude-subscription @ git+https://github.com/ChouYangEn0401/ClaudeLogin.git@v0.5.1
+claude-subscription @ git+https://github.com/ChouYangEn/ClaudeLogin.git@v0.5.1
 openai>=2.0,<3  # OpenAI 與 Gemini（Gemini 走 OpenAI 相容端點）
 anthropic>=1.11,<2  # Claude API（按量計費，跟訂閱分開）

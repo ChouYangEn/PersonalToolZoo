@@ -29,7 +29,7 @@
 
 ```powershell
 # 複製專案
-git clone https://github.com/ChouYangEn0401/PersonalToolZoo.git
+git clone https://github.com/ChouYangEn/PersonalToolZoo.git
 cd PersonalToolZoo
 
 # 建立這個工具的隔離環境（依 tools/table-format-converter/requirements.txt，含 openpyxl）

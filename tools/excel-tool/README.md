@@ -1,6 +1,6 @@
 # Advanced Excel Tool
 
-一個**分頁式 Excel 工具**，以 [`infinity_treeview`](https://github.com/ChouYangEn0401/Python-Infinity-Treeview)
+一個**分頁式 Excel 工具**，以 [`infinity_treeview`](https://github.com/ChouYangEn/Python-Infinity-Treeview)
 的虛擬捲動表格為核心，採 **MVC + 操作註冊表** 架構（GUI 與未來 CLI 共用同一批純運算）。
 
 三個工作台（依「進出表格數」分，各自獨立、無隱藏全域狀態）：
